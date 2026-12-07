@@ -297,7 +297,8 @@ textarea:focus-visible,
   }
 }
 
-@media (max-width: 768px) {
+/* Menu a tendina sotto i 960px: con 9 voci la barra non ci sta (07/12/2026) */
+@media (max-width: 960px) {
   .site-nav { padding: 16px 20px; }
 
   .nav-links {
@@ -334,7 +335,9 @@ textarea:focus-visible,
     z-index: 300;
     font-size: 28px;
   }
+}
 
+@media (max-width: 768px) {
   .section { padding: 80px 20px; }
   .breadcrumb { padding: 90px 20px 0; }
 

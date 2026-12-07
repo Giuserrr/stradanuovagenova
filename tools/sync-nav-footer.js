@@ -31,6 +31,7 @@ const NAV_HREFS = [
   '/tessuti-genova/',
   '/tendaggi-genova/',
   '/carta-da-parati-genova/',
+  '/tessuti-yacht-genova/',
   '/marchi/',
   '/magazine/',
   '/chi-siamo/',
