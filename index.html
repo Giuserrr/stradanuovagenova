@@ -102,99 +102,6 @@
   max-width: 680px;
 }
 
-/* DROP GRID */
-.drop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  margin-top: 48px;
-}
-.drop-card {
-  background: var(--bg-card);
-  position: relative;
-  overflow: hidden;
-  transition: background 0.2s;
-}
-.drop-card:hover { background: #2a2a2a; }
-.drop-card-img {
-  aspect-ratio: 1 / 1;
-  background: #2e2e2e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.drop-card-img picture,
-.drop-card-img img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.drop-card-img img {
-  object-fit: contain;
-}
-.drop-card-img .placeholder-label {
-  font-size: 48px;
-  font-weight: 700;
-  color: #3a3a3a;
-}
-.drop-card-info {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.drop-card-name {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.drop-card-detail {
-  font-size: 12px;
-  color: var(--text-dim);
-}
-.drop-card-price {
-  font-size: 16px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.drop-card-stock {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-align: center;
-  padding: 0 20px 16px;
-}
-.drop-card-stock.highlight {
-  color: var(--accent);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-.drop-card-status {
-  display: inline-block;
-  padding: 8px 0;
-  width: 100%;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
-}
-.drop-card-status.available {
-  background: var(--accent);
-  color: #fff;
-}
-.drop-card-status.available:hover { background: var(--accent-hover); }
-.drop-card-status.soldout {
-  background: transparent;
-  color: var(--text-dim);
-  border: 1px solid var(--border);
-  cursor: default;
-}
-
 /* CONTATTI */
 .contatti-grid {
   display: grid;
@@ -223,11 +130,7 @@
 @media (max-width: 768px) {
   .home-intro { padding: 80px 20px 20px; }
   .hero-content { padding: 80px 20px 20px; }
-  .drop-grid { grid-template-columns: repeat(2, 1fr); }
   .contatti-grid { grid-template-columns: 1fr; gap: 40px; }
-}
-@media (max-width: 480px) {
-  .drop-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -276,120 +179,6 @@
   <section class="home-intro" aria-label="Introduzione">
     <p><a href="/tessuti-genova/">Tessuti</a>, <a href="/tendaggi-genova/">tendaggi</a>, <a href="/carta-da-parati-genova/">carta da parati</a> e <a href="/rivestimenti-murali-genova/">rivestimenti murali</a> a Genova. Showroom in Palazzo Lomellino, Via Garibaldi 7/a — patrimonio UNESCO dei Rolli.</p>
     <p>Lavoriamo con Dedar, Pierre Frey, Élitis, Cole &amp; Son, Designers Guild, Rubelli, Sanderson, Morris &amp; Co, Zoffany, Houlès, Etro Tessuti. Vendita a privati e progettisti, su appuntamento.</p>
-  </section>
-
-  <!-- DROP -->
-  <section class="section" id="drop" aria-labelledby="drop-title">
-    <span class="section-label">Drop</span>
-    <h2 class="section-title" id="drop-title">Edizioni limitate</h2>
-    <p class="section-text">Pezzi unici e serie numerate realizzati con i nostri tessuti. Quando finiscono, finiscono.</p>
-
-    <div class="drop-grid" id="dropGrid">
-      <!-- BUILD:DROP_GRID:START -->
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/01.avif" type="image/avif">
-            <img src="/img/drop/01.webp" alt="Pouf N.01 — Pezzo unico · Tessuto a pois oro" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.01</h3>
-            <p class="drop-card-detail">Pezzo unico · Tessuto a pois oro</p>
-          </div>
-          <div class="drop-card-price">&euro;305</div>
-        </div>
-        <div class="drop-card-stock">1 disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-01">Acquista</button>
-      </article>
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/02.avif" type="image/avif">
-            <img src="/img/drop/02.webp" alt="Pouf N.02 — Pezzo unico · Velluto senape con frange" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.02</h3>
-            <p class="drop-card-detail">Pezzo unico · Velluto senape con frange</p>
-          </div>
-          <div class="drop-card-price">&euro;310</div>
-        </div>
-        <div class="drop-card-stock highlight">Ultimo pezzo disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-02">Acquista</button>
-      </article>
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/03.avif" type="image/avif">
-            <img src="/img/drop/03.webp" alt="Pouf N.03 — Pezzo unico · Velluto marmorizzato verde" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.03</h3>
-            <p class="drop-card-detail">Pezzo unico · Velluto marmorizzato verde</p>
-          </div>
-          <div class="drop-card-price">&euro;310</div>
-        </div>
-        <div class="drop-card-stock">1 disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-03">Acquista</button>
-      </article>
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/04.avif" type="image/avif">
-            <img src="/img/drop/04.webp" alt="Pouf N.04 — Pezzo unico · Velluto terracotta con frange" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.04</h3>
-            <p class="drop-card-detail">Pezzo unico · Velluto terracotta con frange</p>
-          </div>
-          <div class="drop-card-price">&euro;290</div>
-        </div>
-        <div class="drop-card-stock highlight">Ultimo pezzo disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-04">Acquista</button>
-      </article>
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/05.avif" type="image/avif">
-            <img src="/img/drop/05.webp" alt="Pouf N.05 — Pezzo unico · Jacquard floreale d&#39;archivio" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.05</h3>
-            <p class="drop-card-detail">Pezzo unico · Jacquard floreale d&#39;archivio</p>
-          </div>
-          <div class="drop-card-price">&euro;305</div>
-        </div>
-        <div class="drop-card-stock">1 disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-05">Acquista</button>
-      </article>
-      <article class="drop-card">
-        <div class="drop-card-img">
-          <picture>
-            <source srcset="/img/drop/06.avif" type="image/avif">
-            <img src="/img/drop/06.webp" alt="Pouf N.06 — Pezzo unico · Velluto bordeaux con frange" width="1200" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="drop-card-info">
-          <div>
-            <h3 class="drop-card-name">Pouf N.06</h3>
-            <p class="drop-card-detail">Pezzo unico · Velluto bordeaux con frange</p>
-          </div>
-          <div class="drop-card-price">&euro;295</div>
-        </div>
-        <div class="drop-card-stock highlight">Ultimo pezzo disponibile</div>
-        <button type="button" class="drop-card-status available" data-product-id="pouf-06">Acquista</button>
-      </article>
-      <!-- BUILD:DROP_GRID:END -->
-    </div>
   </section>
 
   <!-- BUILD:REVIEWS:START -->
@@ -463,7 +252,6 @@
       <ul>
         <li><a href="/chi-siamo/">Chi siamo</a></li>
         <li><a href="/magazine/">Magazine</a></li>
-        <li><a href="/#drop">Drop</a></li>
         <li><a href="/appuntamento/">Appuntamento</a></li>
         <li><a href="/contatti/">Contatti</a></li>
       </ul>
@@ -569,7 +357,6 @@
 
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
 <script defer src="/assets/js/nav-toggle.js?v=20260512"></script>
-<script defer src="/assets/js/buy-product.js?v=20260512"></script>
 <script>
   // Redirect a /admin/ dopo che un editor invitato setta la password via link Identity
   if (window.netlifyIdentity) {

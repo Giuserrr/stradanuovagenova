@@ -6,7 +6,7 @@
       "detail": "Pezzo unico · Tessuto a pois oro",
       "price": 305,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": false,
       "image": "/img/drop/01.webp",
       "stripePrice": ""
@@ -17,7 +17,7 @@
       "detail": "Pezzo unico · Velluto senape con frange",
       "price": 310,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": true,
       "image": "/img/drop/02.webp",
       "stripePrice": ""
@@ -28,7 +28,7 @@
       "detail": "Pezzo unico · Velluto marmorizzato verde",
       "price": 310,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": false,
       "image": "/img/drop/03.webp",
       "stripePrice": ""
@@ -39,7 +39,7 @@
       "detail": "Pezzo unico · Velluto terracotta con frange",
       "price": 290,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": true,
       "image": "/img/drop/04.webp",
       "stripePrice": ""
@@ -50,7 +50,7 @@
       "detail": "Pezzo unico · Jacquard floreale d'archivio",
       "price": 305,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": false,
       "image": "/img/drop/05.webp",
       "stripePrice": ""
@@ -61,7 +61,7 @@
       "detail": "Pezzo unico · Velluto bordeaux con frange",
       "price": 295,
       "stock": 1,
-      "available": true,
+      "available": false,
       "lastPiece": true,
       "image": "/img/drop/06.webp",
       "stripePrice": ""
