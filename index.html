@@ -102,6 +102,32 @@
   max-width: 680px;
 }
 
+/* MARCHI + NAVALE (ancore home) */
+.home-brands {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+  list-style: none;
+  padding: 0;
+}
+.home-brands a { display: block; background: var(--bg-card); color: var(--text); transition: background 0.2s; }
+.home-brands a:hover { background: #2a2a2a; }
+.home-brands img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-brand-info { padding: 16px 20px 20px; }
+.home-brand-name { font-size: 16px; font-weight: 600; }
+.home-brand-meta { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+.home-more { display: inline-block; margin-top: 28px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+.home-more:hover { color: var(--accent-hover); }
+.home-photo-credit { font-size: 11px; color: var(--text-dim); margin-top: 12px; }
+.home-yacht {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.home-yacht img { display: block; width: 100%; height: auto; }
+
 /* CONTATTI */
 .contatti-grid {
   display: grid;
@@ -131,6 +157,8 @@
   .home-intro { padding: 80px 20px 20px; }
   .hero-content { padding: 80px 20px 20px; }
   .contatti-grid { grid-template-columns: 1fr; gap: 40px; }
+  .home-brands { grid-template-columns: repeat(2, 1fr); }
+  .home-yacht { grid-template-columns: 1fr; gap: 28px; }
 }
 </style>
 </head>
@@ -179,6 +207,126 @@
   <section class="home-intro" aria-label="Introduzione">
     <p><a href="/tessuti-genova/">Tessuti</a>, <a href="/tendaggi-genova/">tendaggi</a>, <a href="/carta-da-parati-genova/">carta da parati</a> e <a href="/rivestimenti-murali-genova/">rivestimenti murali</a> a Genova. Showroom in Palazzo Lomellino, Via Garibaldi 7/a — patrimonio UNESCO dei Rolli.</p>
     <p>Lavoriamo con Dedar, Pierre Frey, Élitis, Cole &amp; Son, Designers Guild, Rubelli, Sanderson, Morris &amp; Co, Zoffany, Houlès, Etro Tessuti. Vendita a privati e progettisti, su appuntamento.</p>
+  </section>
+
+  <!-- MARCHI -->
+  <section class="section" id="marchi" aria-labelledby="marchi-title">
+    <span class="section-label">Marchi</span>
+    <h2 class="section-title" id="marchi-title">Le case che trattiamo</h2>
+    <p class="section-text">In showroom hai i campionari fisici di ognuna. Scegli un marchio per vedere cosa fa e quando funziona.</p>
+    <ul class="home-brands">
+      <li><a href="/marchi/dedar/">
+        <picture>
+          <source srcset="/img/marchi/dedar-t.avif" type="image/avif">
+          <img src="/img/marchi/dedar-t.webp" width="800" height="600" alt="Dedar a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Dedar</h3>
+          <p class="home-brand-meta">IT · Como</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/rubelli/">
+        <picture>
+          <source srcset="/img/marchi/rubelli-t.avif" type="image/avif">
+          <img src="/img/marchi/rubelli-t.webp" width="800" height="600" alt="Rubelli a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Rubelli</h3>
+          <p class="home-brand-meta">IT · Venezia</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/pierre-frey/">
+        <picture>
+          <source srcset="/img/marchi/pierre-frey-t.avif" type="image/avif">
+          <img src="/img/marchi/pierre-frey-t.webp" width="800" height="600" alt="Pierre Frey a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Pierre Frey</h3>
+          <p class="home-brand-meta">FR · Parigi</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/elitis/">
+        <picture>
+          <source srcset="/img/marchi/elitis-t.avif" type="image/avif">
+          <img src="/img/marchi/elitis-t.webp" width="800" height="600" alt="Élitis a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Élitis</h3>
+          <p class="home-brand-meta">FR · Tolosa</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/cole-and-son/">
+        <picture>
+          <source srcset="/img/marchi/cole-and-son-t.avif" type="image/avif">
+          <img src="/img/marchi/cole-and-son-t.webp" width="800" height="600" alt="Cole &amp; Son a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Cole &amp; Son</h3>
+          <p class="home-brand-meta">UK · Londra</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/designers-guild/">
+        <picture>
+          <source srcset="/img/marchi/designers-guild-t.avif" type="image/avif">
+          <img src="/img/marchi/designers-guild-t.webp" width="800" height="600" alt="Designers Guild a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Designers Guild</h3>
+          <p class="home-brand-meta">UK · Londra</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/sanderson-morris-co/">
+        <picture>
+          <source srcset="/img/marchi/sanderson-morris-co-t.avif" type="image/avif">
+          <img src="/img/marchi/sanderson-morris-co-t.webp" width="800" height="600" alt="Sanderson / Morris &amp; Co a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Sanderson / Morris &amp; Co</h3>
+          <p class="home-brand-meta">UK</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/zoffany/">
+        <picture>
+          <source srcset="/img/marchi/zoffany-t.avif" type="image/avif">
+          <img src="/img/marchi/zoffany-t.webp" width="800" height="600" alt="Zoffany a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Zoffany</h3>
+          <p class="home-brand-meta">UK</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/houles/">
+        <picture>
+          <source srcset="/img/marchi/houles-t.avif" type="image/avif">
+          <img src="/img/marchi/houles-t.webp" width="800" height="600" alt="Houlès a Genova, tessuti in showroom da Strada Nuova" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Houlès</h3>
+          <p class="home-brand-meta">FR · passamaneria</p>
+        </div>
+      </a></li>
+    </ul>
+    <a class="home-more" href="/marchi/">Tutti i marchi, anche Etro Tessuti &rarr;</a>
+    <p class="home-photo-credit">Foto dei rispettivi produttori.</p>
+  </section>
+
+  <!-- NAVALE -->
+  <section class="section" id="navale" aria-labelledby="navale-title">
+    <div class="home-yacht">
+      <a href="/tessuti-yacht-genova/">
+        <picture>
+          <source srcset="/img/navale/navale-1.avif" type="image/avif">
+          <img src="/img/navale/navale-1.webp" width="1600" height="900" alt="Salottino di bordo con divano in velluto e boiserie in legno, da un progetto con tessuti Pierre Frey" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div>
+        <span class="section-label">Navale</span>
+        <h2 class="section-title" id="navale-title">Tessuti per yacht</h2>
+        <p class="section-text">Lavoriamo anche a bordo. Sola fornitura dei tessuti, oppure sopralluogo con i nostri architetti e progetto condiviso: tende, imbottiti, cuscinerie per interni e ponti.</p>
+        <a class="home-more" href="/tessuti-yacht-genova/">Tessuti per yacht a Genova &rarr;</a>
+        <p class="home-photo-credit">Foto: Pierre Frey. <a href="/en/yacht-fabrics-genoa/" hreflang="en" lang="en" style="color:var(--text-dim);text-decoration:underline">English version</a></p>
+      </div>
+    </div>
   </section>
 
   <!-- BUILD:REVIEWS:START -->
