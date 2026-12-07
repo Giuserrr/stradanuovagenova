@@ -37,6 +37,8 @@ const URLS = [
   { path: '/tessuti-palazzi-storici-genova/',           expected: 200, note: 'verticale palazzi storici' },
   { path: '/tessuti-casa-al-mare-liguria/',             expected: 200, note: 'verticale casa al mare' },
   { path: '/tessuti-tende-portofino-tigullio/',         expected: 200, note: 'verticale Tigullio' },
+  { path: '/tessuti-yacht-genova/',                     expected: 200, note: 'verticale yacht IT' },
+  { path: '/en/yacht-fabrics-genoa/',                   expected: 200, note: 'verticale yacht EN' },
   { path: '/magazine/',                                          expected: 200, note: 'hub magazine' },
   { path: '/magazine/quanto-costa-ritappezzare-divano-genova/',  expected: 200, note: 'articolo ritappezzeria' },
   { path: '/robots.txt',      expected: 200, note: 'robots' },
