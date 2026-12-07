@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Designers Guild a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici del brand inglese che ha riportato il colore al centro della casa contemporanea, con tessuti, carta da parati e vernici coordinate.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/designers-guild-1.avif" type="image/avif">
+        <img src="/img/marchi/designers-guild-1.webp" width="1600" height="900" alt="Salotto con carta da parati e tende floreali Designers Guild, divano giallo e poltrona stampata" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Designers Guild</figcaption>
+    </figure>
+
     <h2>Tricia Guild e il colore</h2>
     <p>Designers Guild nasce a Londra nel 1970, su iniziativa di Tricia Guild — fondatrice e tuttora direttrice creativa. La cifra del brand è il colore: in un'epoca in cui i tessuti per la casa erano per la maggior parte in palette neutra, Designers Guild ha introdotto stampe vivaci, accostamenti audaci, palette mai timide. È stato uno dei brand che hanno definito l'estetica della casa borghese inglese degli anni Ottanta e Novanta, e l'ha portata fuori dal Regno Unito.</p>
     <p>Oggi Designers Guild è uno dei pochi brand che offre la stessa palette in carta da parati, tessuto e vernice. Questo permette di progettare una stanza con coerenza cromatica totale — parete, tendaggio, cuscini, vernice del soffitto — senza dover fare il lavoro di abbinamento fra fornitori diversi. È una caratteristica che pesa quando si fa interior design su progetti dove il colore è protagonista.</p>
@@ -160,6 +179,14 @@
       <li><strong>Collaborazioni</strong> — la più nota è la linea Christian Lacroix Maison, edita da Designers Guild con licenza esclusiva: tessuti e carte dal segno barocco-contemporaneo dello stilista francese. C'è anche la collaborazione con William Yeoward su una linea più rigorosa.</li>
       <li><strong>Outdoor</strong> — collezione di tessuti tecnici per esterni con la stessa estetica colorata.</li>
     </ul>
+
+    <figure class="brand-gallery single">
+      <picture>
+        <source srcset="/img/marchi/designers-guild-2.avif" type="image/avif">
+        <img src="/img/marchi/designers-guild-2.webp" width="1400" height="933" alt="Motivo Designers Guild con papaveri azzurri su fondo sfumato" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Designers Guild</figcaption>
+    </figure>
 
     <h2>Quando Designers Guild funziona</h2>
     <p>Designers Guild non è un brand per stanze neutre: è un brand di colore. Le applicazioni che funzionano meglio sono quelle dove il colore è scelta progettuale dichiarata.</p>

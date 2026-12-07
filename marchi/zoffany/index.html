@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Zoffany a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici di uno dei brand inglesi più adatti alle dimore storiche: damaschi, motivi persiani, riproduzioni d'archivio. Una cifra elegante in palette terrose, perfetta per i palazzi del centro storico genovese.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/zoffany-1.avif" type="image/avif">
+        <img src="/img/marchi/zoffany-1.webp" width="1600" height="900" alt="Sete e damaschi Zoffany drappeggiati in fila su un pavimento in pietra" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Zoffany (Sanderson Design Group)</figcaption>
+    </figure>
+
     <h2>Una cifra classica e raffinata</h2>
     <p>Zoffany fa parte del Sanderson Design Group — lo stesso gruppo industriale che ospita <a href="/marchi/sanderson-morris-co/">Sanderson e Morris &amp; Co</a> — ma occupa una posizione specifica: è il brand "classico colto" del gruppo. Mentre Sanderson è il country inglese e Morris è l'Arts and Crafts botanico, Zoffany guarda alla tradizione decorativa più ampia: motivi geometrici tratti dalle ceramiche persiane, damaschi neoclassici, riproduzioni di tessuti storici, frammenti di archivi di palazzi europei.</p>
     <p>La palette Zoffany è la sua cifra più riconoscibile. Niente saturi violenti, niente colori "da catalogo": le tinte sono terrose, complesse, costruite a partire dai pigmenti storici (terra di Siena, ocra, blu Prussia, verde salvia, grigio Parigi). È una palette che invecchia bene, che dialoga con elementi di pregio senza saturare l'ambiente, e che funziona molto bene in stanze con luce naturale alterna — come sono buona parte degli appartamenti del centro storico di Genova.</p>
@@ -158,6 +177,18 @@
       <li><strong>Tessuti coordinati</strong> — cotoni stampati, lini, voile, alcuni velluti. Coordinati con le palette delle carte, perfetti per realizzare insiemi parete-tendaggio coerenti.</li>
     </ul>
     <p>Le collezioni Zoffany hanno una vita lunga in catalogo: un pattern scelto oggi resta tipicamente disponibile per 5-8 anni o più. Per progetti che hanno bisogno di estensioni nel tempo (un cantiere a fasi, una sostituzione futura), è una garanzia.</p>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/zoffany-2.avif" type="image/avif">
+        <img src="/img/marchi/zoffany-2.webp" width="1000" height="1000" alt="Carta da parati panoramica Zoffany con paesaggio, sedia rivestita e colonna in maiolica" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/zoffany-3.avif" type="image/avif">
+        <img src="/img/marchi/zoffany-3.webp" width="1000" height="1000" alt="Rotoli di tessuti Zoffany in lino nei toni terrosi e pastello" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Zoffany (Sanderson Design Group)</figcaption>
+    </figure>
 
     <h2>Quando Zoffany funziona</h2>
     <p>Zoffany è probabilmente il brand inglese più adatto a Genova fra quelli del nostro catalogo. La ragione è la cifra: i palazzi storici della città hanno ambienti che chiedono carte da parati eleganti, non saturate, dialoganti con stucchi e cornici originali. Zoffany è esattamente questo tipo di carta.</p>

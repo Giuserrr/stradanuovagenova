@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Rubelli a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici della manifattura veneziana che è la referenza europea per i damaschi di seta, i velluti operati e i tessuti di tradizione per dimore storiche.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/rubelli-1.avif" type="image/avif">
+        <img src="/img/marchi/rubelli-1.webp" width="1600" height="900" alt="Divano rivestito con un tessuto Rubelli rosa antico in un salotto dai toni blu" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Rubelli</figcaption>
+    </figure>
+
     <h2>Una manifattura veneziana dal 1858</h2>
     <p>Rubelli nasce a Venezia nel 1858 da Lorenzo Rubelli, in un'epoca in cui la città era ancora uno dei centri europei della tessitura della seta. La casa si afferma nel corso dell'Ottocento e del Novecento come fornitrice di palazzi nobiliari, teatri, ambasciate, residenze reali. Oggi resta una manifattura italiana familiare, con sede storica in Palazzo Corner Spinelli sul Canal Grande, e produce sui telai jacquard tradizionali in laboratori che hanno conservato un know-how secolare.</p>
     <p>La cifra Rubelli è la combinazione fra archivio storico e tessitura tecnicamente complessa. Una seta operata, un soprarizzo, un lampasso di sei colori non sono prodotti che si possono industrializzare facilmente: richiedono telai dedicati, tempi lunghi, e una conoscenza dei pattern che si è sedimentata in 160 anni. Per i progetti che richiedono tessuti di tradizione — riallestimenti di palazzi storici, restauri di teatri, dimore di rappresentanza — Rubelli è spesso la scelta obbligata.</p>
@@ -159,6 +178,18 @@
       <li><strong>Tessuti contemporanei</strong> — lini, cotoni, jacquard a trama larga, tessuti tecnici. Negli ultimi anni Rubelli ha sviluppato anche linee più contemporanee, mantenendo la qualità della tessitura.</li>
     </ul>
     <p>A queste si aggiungono la linea Armani/Casa (che Rubelli produce su licenza esclusiva), la collezione Donghia (brand americano acquisito) e le edizioni speciali nate da collaborazioni con designer contemporanei. L'insieme rende il catalogo Rubelli uno dei più completi del segmento alto del tessile europeo.</p>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/rubelli-2.avif" type="image/avif">
+        <img src="/img/marchi/rubelli-2.webp" width="1000" height="1000" alt="Dettaglio di un cuscino in tessuto Rubelli color ruggine a righe sottili bianche" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/rubelli-3.avif" type="image/avif">
+        <img src="/img/marchi/rubelli-3.webp" width="1000" height="1000" alt="Dettaglio a motivi dorati su fondo nero dal progetto About Silk di Ai Weiwei per Rubelli" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Rubelli</figcaption>
+    </figure>
 
     <h2>Quando Rubelli funziona</h2>
     <p>A Genova Rubelli è la scelta naturale per i progetti che hanno bisogno di tessuto di tradizione di alto livello. Tre logiche di applicazione si vedono più spesso.</p>

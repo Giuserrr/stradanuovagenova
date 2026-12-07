@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Houlès a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici della casa francese di passamaneria che è la referenza europea per bordure, cordoncini, frange e nastri decorativi. La passamaneria è la finitura che fa la differenza in boiserie tessile e tendaggi importanti.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/houles-1.avif" type="image/avif">
+        <img src="/img/marchi/houles-1.webp" width="1600" height="900" alt="Tenda in velluto color tabacco con embrasse a nappa Houlès in un interno d’epoca" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Houlès</figcaption>
+    </figure>
+
     <h2>Cos'è la passamaneria</h2>
     <p>La passamaneria è la famiglia di accessori tessili decorativi che si applicano al tessuto per chiudere bordi, raccordare giunzioni, decorare ornamentalmente. È una categoria spesso sottovalutata da chi non lavora nel settore — ma per i tappezzieri, gli architetti e gli interior designer è la differenza fra un progetto "fatto bene" e un progetto "fatto come si deve". Un tendaggio importante senza bordura, una boiserie tessile senza cordoncino sul perimetro, un divano antico ritappezzato senza frange dove l'epoca le richiederebbe: il lavoro è incompleto.</p>
     <p>Houlès nasce a Parigi nel 1928 ed è oggi una delle pochissime case europee che mantiene la produzione integrata della passamaneria di tradizione, con telai dedicati per cordoncini e tessitura artigianale di frange e bordure. Il catalogo è sterminato (migliaia di referenze) e copre tutte le palette dei principali brand tessili europei, garantendo il coordinato.</p>
@@ -161,6 +180,14 @@
       <li><strong>Galloni e fettucce</strong> — nastri di passamaneria tessuti, di varie larghezze, per decorare cornici tappezzate, bordi di poltrone, mantovane.</li>
     </ul>
     <p>Houlès produce in molte palette diverse: tinte unite, sfumature, multicolore. La logica è coordinare il colore della passamaneria con i tessuti del progetto — di solito tono su tono o con un solo contrasto chiave.</p>
+
+    <figure class="brand-gallery single">
+      <picture>
+        <source srcset="/img/marchi/houles-2.avif" type="image/avif">
+        <img src="/img/marchi/houles-2.webp" width="1400" height="933" alt="Tenda bianca rifinita con un gallone Houlès a motivo geometrico, su bastone in ottone" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Houlès</figcaption>
+    </figure>
 
     <h2>Quando Houlès funziona</h2>
     <p>La passamaneria non è un decorativo libero: è la rifinitura tecnica di un lavoro tessile. Ogni applicazione ha una sua logica.</p>

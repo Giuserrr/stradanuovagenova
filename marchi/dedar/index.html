@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom di Dedar a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici di una delle case di edizione tessile italiana più riconoscibili, oggi una delle scelte più frequenti dei progetti residenziali di gamma alta in città.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/dedar-1.avif" type="image/avif">
+        <img src="/img/marchi/dedar-1.webp" width="1600" height="900" alt="Tendaggio Dedar verde smeraldo dietro una vetrata a riquadri bianchi" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Dedar (terza immagine © Andrea Ferrari)</figcaption>
+    </figure>
+
     <h2>Una casa tessile italiana contemporanea</h2>
     <p>Dedar nasce a Como nel 1976 e resta una casa familiare: la seconda generazione della famiglia Fabro guida l'azienda con una direzione creativa e commerciale interna. La sede è ancora nel distretto serico comasco, una scelta che pesa sul prodotto perché Dedar lavora a stretto contatto con i tessitori e le filatura della zona, conservando un know-how tessile che è una delle eredità più solide della manifattura italiana.</p>
     <p>La cifra Dedar è la sintesi fra ricerca contemporanea e tradizione tessile. Le collezioni non si appoggiano a un archivio storico riscritto — come fanno spesso i brand inglesi — ma su un programma di nuovi tessuti pensati da zero, con un linguaggio cromatico e una ricerca tecnica che ha pochi paragoni in Italia. È la ragione per cui Dedar viene scelta da molti studi di architettura italiani e internazionali per progetti residenziali e contract di gamma alta.</p>
@@ -160,6 +179,18 @@
       <li><strong>Tessuti per contract e gallerie</strong> — versioni con resistenza al fuoco classe 1 IM, abrasione alta, certificazioni per uso pubblico (alberghi, ristoranti, navi).</li>
     </ul>
     <p>Le collezioni Dedar vengono rinnovate stagionalmente, ma la maggior parte dei tessuti resta in catalogo per anni: una tenda fatta oggi è ragionevolmente riapprovvigionabile fra 3-5 anni se serve estendere o sostituire un drappo.</p>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/dedar-2.avif" type="image/avif">
+        <img src="/img/marchi/dedar-2.webp" width="1000" height="1000" alt="Poltroncina rivestita con un tessuto Dedar a motivo geometrico rosa" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/dedar-3.avif" type="image/avif">
+        <img src="/img/marchi/dedar-3.webp" width="1000" height="1000" alt="Tenda Dedar gialla a tutta altezza accanto a una scala in pietra" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Dedar (terza immagine © Andrea Ferrari)</figcaption>
+    </figure>
 
     <h2>Quando Dedar funziona</h2>
     <p>A Genova Dedar è una delle scelte più ricorrenti per progetti residenziali di gamma alta, in tre logiche principali.</p>

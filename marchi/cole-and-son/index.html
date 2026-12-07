@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Cole &amp; Son a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici di una delle manifatture di carta da parati più storiche del Regno Unito, con un archivio di oltre 1800 pattern e una tradizione di rotocalco di quasi 150 anni.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/cole-and-son-1.avif" type="image/avif">
+        <img src="/img/marchi/cole-and-son-1.webp" width="1600" height="900" alt="Carta da parati Cole &amp; Son Foglie e Civette, collezione Fornasetti Senza Tempo II, nei toni del verde" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Cole &amp; Son</figcaption>
+    </figure>
+
     <h2>Una manifattura del 1875</h2>
     <p>Cole &amp; Son nasce a Londra nel 1875, in un'epoca in cui la carta da parati era già un prodotto industriale ma la qualità delle stampe era molto disomogenea. La casa si afferma sul mercato grazie a una tecnica di rotocalco fine che permette di riprodurre i decori storici con precisione, e diventa fornitrice del Royal Warrant — la fornitura della Casa Reale — tappezzando ambienti di Buckingham Palace e di altre residenze del patrimonio britannico.</p>
     <p>Oggi Cole &amp; Son resta una delle pochissime manifatture al mondo che produce ancora a Londra. L'archivio storico conta più di 1800 motivi, fra cui alcuni dei pattern più riconoscibili del wallpaper di gamma alta: <em>Hummingbirds</em>, in catalogo dagli anni Trenta, è probabilmente la carta da parati inglese più imitata al mondo.</p>
@@ -161,6 +180,18 @@
       <li><strong>Botanical Botanica</strong> — collezione di motivi botanici, stampe di erbe e fiori, palette tenui. È l'opposto del Cole &amp; Son saturo e si rivolge a chi vuole il marchio in una tonalità più sommessa.</li>
     </ul>
     <p>Tutte le collezioni sono accompagnate da una linea di tessuti coordinati. Quando il progetto richiede coerenza piena (parete + tendaggio + cuscini), Cole &amp; Son fornisce tutto.</p>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/cole-and-son-2.avif" type="image/avif">
+        <img src="/img/marchi/cole-and-son-2.webp" width="1000" height="1000" alt="Carta da parati Cole &amp; Son Woods &amp; Pears: tronchi di betulla con pere dorate su fondo chiaro" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/cole-and-son-3.avif" type="image/avif">
+        <img src="/img/marchi/cole-and-son-3.webp" width="1000" height="1000" alt="Carta da parati Cole &amp; Son Acquario, collezione Fornasetti: pesci su fondo verde petrolio" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Cole &amp; Son</figcaption>
+    </figure>
 
     <h2>Cole &amp; Son nelle stanze genovesi</h2>
     <p>A Genova Cole &amp; Son è ancora poco diffuso: nei progetti residenziali di gamma alta della città dominano i brand francesi e italiani, mentre l'estetica inglese resta meno frequente di quanto succeda a Milano o a Roma. Per chi cerca una carta da parati che non si veda nelle case di tutti, è un vantaggio.</p>

@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom Pierre Frey a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici della casa di edizione tessile francese più completa per ampiezza di archivio, tipologie e fasce di prodotto.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/pierre-frey-1.avif" type="image/avif">
+        <img src="/img/marchi/pierre-frey-1.webp" width="1600" height="900" alt="Sala cinema privata con poltrone e moquette Pierre Frey nei toni del rosso e dell’arancio" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Pierre Frey</figcaption>
+    </figure>
+
     <h2>Una casa di edizione tessile francese dal 1935</h2>
     <p>Pierre Frey nasce a Parigi nel 1935 dal fondatore omonimo, e resta oggi una casa familiare guidata dai figli di Patrick Frey. Per la cultura tessile europea Pierre Frey ha una posizione particolare: non è soltanto un editore di tessuti, ma anche custode di alcuni degli archivi storici più importanti del settore. Negli anni la casa ha acquisito Braquenié — fondata nel 1824, manifattura storica di tessuti per le residenze reali francesi — Le Manach — manifattura di Tours fondata nel 1829 — e Boussac, marchio di tessuti d'arredamento storico. Questo significa che sotto il cappello Pierre Frey vive un patrimonio di pattern e tessitura che copre quasi due secoli.</p>
     <p>La cifra Pierre Frey è la combinazione fra archivio storico riedito e ricerca contemporanea. La casa pubblica continuamente nuove collezioni firmate da designer interni o da collaborazioni esterne, ma allo stesso tempo riedita pattern d'archivio in palette nuove, mantenendo intatto il know-how di tessitura. È uno dei rari brand al mondo dove puoi avere accanto, nello stesso campionario, una toile de Jouy ottocentesca riedita e un jacquard contemporaneo disegnato l'anno scorso.</p>
@@ -160,6 +179,18 @@
       <li><strong>Carta da parati</strong> — collezioni coordinate con i tessuti, in molte varianti tipologiche (TNT, materiche, panoramiche).</li>
       <li><strong>Tappeti e moquette</strong> — categoria che noi non trattiamo direttamente ma che chiude il programma di Pierre Frey.</li>
     </ul>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/pierre-frey-2.avif" type="image/avif">
+        <img src="/img/marchi/pierre-frey-2.webp" width="1000" height="1000" alt="Sala da pranzo con carta da parati Pierre Frey a righe e tavolo laccato rosso" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/pierre-frey-3.avif" type="image/avif">
+        <img src="/img/marchi/pierre-frey-3.webp" width="1000" height="1000" alt="Rotolo di rivestimento murale Pierre Frey color avorio con trama a rilievo" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Pierre Frey</figcaption>
+    </figure>
 
     <h2>Quando Pierre Frey funziona</h2>
     <p>A Genova Pierre Frey è una scelta ricorrente in quattro logiche distinte.</p>

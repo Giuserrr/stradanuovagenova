@@ -104,6 +104,17 @@
   font-size: 15px;
 }
 .brand-related a:hover { color: var(--accent); }
+.brand-figure, .brand-gallery { margin: 36px 0 8px; }
+.brand-figure img, .brand-gallery img { display: block; width: 100%; height: auto; }
+.brand-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.brand-gallery.single { grid-template-columns: 1fr; }
+.brand-figure figcaption, .brand-gallery figcaption {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
 @media (max-width: 768px) {
   .brand-page { padding: 40px 20px 60px; }
 }
@@ -147,6 +158,14 @@
       <p class="lead">Strada Nuova è showroom di Élitis a Genova. In Via Garibaldi 7/a, dentro Palazzo Lomellino, hai i campionari fisici della carta da parati materica e dei tessuti di una delle case più riconoscibili della produzione europea contemporanea.</p>
     </header>
 
+    <figure class="brand-figure">
+      <picture>
+        <source srcset="/img/marchi/elitis-1.avif" type="image/avif">
+        <img src="/img/marchi/elitis-1.webp" width="1600" height="900" alt="Ristorante con divanetti in velluto arancio e rivestimenti murali Élitis" fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption>Foto: Élitis</figcaption>
+    </figure>
+
     <h2>La cifra Élitis</h2>
     <p>Élitis nasce a Tolosa nel 1988 e ha sostanzialmente reinventato la categoria della carta da parati materica. Prima di Élitis le carte erano stampate; con Élitis la carta è diventata un supporto su cui applicare materiali veri — sughero, mica, paglia di riso, foglie di banano, corteccia, fili di lino e di canapa, sabbia, frammenti di madreperla. Il risultato non è una "carta che imita un materiale": è un materiale messo a parete.</p>
     <p>Questa scelta cambia il modo in cui la stanza reagisce alla luce. Una carta stampata ha un'illuminazione uniforme; una carta materica Élitis ha riflessi diversi alle diverse ore del giorno, varia con l'angolo di osservazione, restituisce profondità. È la ragione per cui finisce molto spesso nei progetti di architettura contemporanea: dialoga con i materiali "veri" della stanza (legno, pietra, metallo, calce) senza essere percepita come decoro applicato.</p>
@@ -158,6 +177,18 @@
       <li><strong>Tessuti d'arredamento</strong> — lini grezzi, velluti, jacquard contemporanei. Stessa logica della carta: la materia prima viene esibita, non nascosta. Sono tessuti che funzionano benissimo per imbottiti contemporanei, cuscini, tende a pannello scenografiche.</li>
     </ul>
     <p>Le collezioni vengono rinnovate ogni 12-18 mesi, ma i fondi storici restano in catalogo a lungo: una carta scelta oggi è ragionevolmente riapprovvigionabile fra 5-8 anni se serve estendere il lavoro o sostituire un rotolo danneggiato.</p>
+
+    <figure class="brand-gallery">
+      <picture>
+        <source srcset="/img/marchi/elitis-2.avif" type="image/avif">
+        <img src="/img/marchi/elitis-2.webp" width="1000" height="1000" alt="Parete rivestita con carta da parati materica Élitis in fibra naturale, con poltrona in legno" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="/img/marchi/elitis-3.avif" type="image/avif">
+        <img src="/img/marchi/elitis-3.webp" width="1000" height="1000" alt="Séparé di un ristorante con rivestimento murale Élitis rosa e divanetto in tessuto a righe" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Foto: Élitis</figcaption>
+    </figure>
 
     <h2>Quando Élitis funziona</h2>
     <p>Tre logiche di utilizzo si vedono più spesso nei progetti che seguiamo a Genova e in Liguria.</p>
