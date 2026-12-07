@@ -52,3 +52,7 @@
 ## Magazine
 
 - [Magazine](https://stradanuovagenova.com/magazine/): articoli mensili su tessuti, tendaggi, carta da parati, storia del distretto Strada Nuova
+
+## English version
+
+- [Strada Nuova — English site](https://stradanuovagenova.com/en/): every page has an English counterpart under /en/ (fabrics, curtains, wallpaper, wallcoverings, yacht fabrics, brands, services, magazine)

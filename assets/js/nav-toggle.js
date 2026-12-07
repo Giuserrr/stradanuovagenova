@@ -13,17 +13,21 @@
     if (!toggle || !links) return;
 
     const icon = toggle.querySelector('.nav-toggle-icon');
+    // Etichette nella lingua della pagina (versione inglese sotto /en/)
+    const EN = (document.documentElement.lang || 'it').toLowerCase().indexOf('en') === 0;
+    const LABEL_OPEN = EN ? 'Open menu' : 'Apri menu';
+    const LABEL_CLOSE = EN ? 'Close menu' : 'Chiudi menu';
 
     function open() {
       links.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Chiudi menu');
+      toggle.setAttribute('aria-label', LABEL_CLOSE);
       if (icon) icon.innerHTML = '&#10005;';
     }
     function close() {
       links.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Apri menu');
+      toggle.setAttribute('aria-label', LABEL_OPEN);
       if (icon) icon.innerHTML = '&#9776;';
     }
     function toggleMenu() {

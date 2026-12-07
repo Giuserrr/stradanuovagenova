@@ -27,6 +27,15 @@ const FILES = [
   'index.html',
   'contatti/index.html',
 ];
+// Versione inglese (07/12/2026): stesse recensioni chieste a Google in inglese.
+const FILES_EN = [
+  'en/index.html',
+  'en/contact/index.html',
+];
+const LABELS = {
+  it: { anon: 'Anonimo', stars: 'su 5 stelle', title: 'Recensioni su Google', count: 'recensioni', all: 'Tutte le recensioni su Google', dec: ',' },
+  en: { anon: 'Anonymous', stars: 'out of 5 stars', title: 'Google reviews', count: 'reviews', all: 'All reviews on Google', dec: '.' },
+};
 
 const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
 const PLACE_ID = process.env.GOOGLE_PLACE_ID;
@@ -35,9 +44,9 @@ const FALLBACK_MAPS_URL = 'https://www.google.com/maps/place/?q=place_id:ChIJR-T
 const START_MARKER = '<!-- BUILD:REVIEWS:START -->';
 const END_MARKER = '<!-- BUILD:REVIEWS:END -->';
 
-function fetchPlaceDetails(apiKey, placeId) {
+function fetchPlaceDetails(apiKey, placeId, lang) {
   return new Promise((resolve, reject) => {
-    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=it`;
+    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=${lang || 'it'}`;
     const opts = {
       method: 'GET',
       headers: {
@@ -91,9 +100,9 @@ function truncate(text, max) {
   return trimmed.substring(0, max).replace(/\s+\S*$/, '') + '…';
 }
 
-function renderReviewCard(r) {
+function renderReviewCard(r, L) {
   const author = r.authorAttribution || {};
-  const name = author.displayName || 'Anonimo';
+  const name = author.displayName || L.anon;
   const photo = author.photoUri || '';
   const profileUri = author.uri || '';
   const rating = Number(r.rating) || 5;
@@ -115,7 +124,7 @@ function renderReviewCard(r) {
             <div class="gr-review-meta">
               ${nameHtml}
               <div class="gr-review-rating-row">
-                <span class="gr-review-stars" aria-label="${rating} su 5 stelle">${starsHtml(rating)}</span>
+                <span class="gr-review-stars" aria-label="${rating} ${L.stars}">${starsHtml(rating)}</span>
                 <span class="gr-review-time">${escapeHtml(time)}</span>
               </div>
             </div>
@@ -124,25 +133,26 @@ function renderReviewCard(r) {
         </article>`;
 }
 
-function renderBlock(data) {
+function renderBlock(data, lang) {
+  const L = LABELS[lang || 'it'];
   const ratingNum = Number(data.rating || 0);
-  const ratingFmt = ratingNum.toFixed(1).replace('.', ',');
+  const ratingFmt = ratingNum.toFixed(1).replace('.', L.dec);
   const count = Number(data.userRatingCount || 0);
   const reviews = (data.reviews || []).slice(0, 5);
   const gbpUrl = data.googleMapsUri || FALLBACK_MAPS_URL;
 
-  const cards = reviews.map(renderReviewCard).join('\n');
-  const countLabel = count > 0 ? `${count} recensioni` : 'recensioni';
+  const cards = reviews.map(r => renderReviewCard(r, L)).join('\n');
+  const countLabel = count > 0 ? `${count} ${L.count}` : L.count;
 
   return `      <section class="google-reviews" aria-labelledby="gr-title">
         <div class="gr-header">
           <div class="gr-header-left">
             <span class="gr-logo" aria-hidden="true"><span class="gr-logo-blue">G</span><span class="gr-logo-red">o</span><span class="gr-logo-yellow">o</span><span class="gr-logo-blue">g</span><span class="gr-logo-green">l</span><span class="gr-logo-red">e</span></span>
-            <h2 id="gr-title" class="gr-title">Recensioni su Google</h2>
+            <h2 id="gr-title" class="gr-title">${L.title}</h2>
           </div>
           <div class="gr-header-right">
             <span class="gr-rating-value">${ratingFmt}</span>
-            <span class="gr-rating-stars" aria-label="${ratingFmt} su 5 stelle">${starsHtml(ratingNum)}</span>
+            <span class="gr-rating-stars" aria-label="${ratingFmt} ${L.stars}">${starsHtml(ratingNum)}</span>
             <span class="gr-rating-count">&middot; ${countLabel}</span>
           </div>
         </div>
@@ -150,7 +160,7 @@ function renderBlock(data) {
 ${cards}
         </div>
         <p class="gr-footer-link">
-          <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener" class="gr-cta">Tutte le recensioni su Google &rarr;</a>
+          <a href="${escapeHtml(gbpUrl)}" target="_blank" rel="noopener" class="gr-cta">${L.all} &rarr;</a>
         </p>
       </section>`;
 }
@@ -200,10 +210,20 @@ async function main() {
     process.exit(0);
   }
 
-  const block = renderBlock(data);
+  const block = renderBlock(data, 'it');
   let updated = 0;
   for (const f of FILES) {
     if (updateMarkers(path.join(ROOT, f), block)) updated++;
+  }
+  // Pagine inglesi: seconda chiamata in inglese; se fallisce restano vuote, la build prosegue.
+  try {
+    const dataEn = await fetchPlaceDetails(API_KEY, PLACE_ID, 'en');
+    if (dataEn && dataEn.reviews && dataEn.reviews.length) {
+      const blockEn = renderBlock(dataEn, 'en');
+      for (const f of FILES_EN) updateMarkers(path.join(ROOT, f), blockEn);
+    }
+  } catch (e) {
+    console.error(`[build-reviews] errore fetch API (en): ${e.message}`);
   }
   console.log(`[build-reviews] completato: ${updated}/${FILES.length} file. Reviews: ${data.reviews.length}, rating: ${data.rating}, count: ${data.userRatingCount}`);
 }
