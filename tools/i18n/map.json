@@ -1,0 +1,36 @@
+{
+  "pages": {
+    "/": "/en/",
+    "/chi-siamo/": "/en/about/",
+    "/contatti/": "/en/contact/",
+    "/appuntamento/": "/en/appointment/",
+    "/palazzo-lomellino/": "/en/palazzo-lomellino/",
+    "/tessuti-genova/": "/en/fabrics-genoa/",
+    "/tendaggi-genova/": "/en/curtains-genoa/",
+    "/carta-da-parati-genova/": "/en/wallpaper-genoa/",
+    "/rivestimenti-murali-genova/": "/en/wallcoverings-genoa/",
+    "/tessuti-yacht-genova/": "/en/yacht-fabrics-genoa/",
+    "/tessuti-palazzi-storici-genova/": "/en/fabrics-historic-palazzi-genoa/",
+    "/tessuti-casa-al-mare-liguria/": "/en/fabrics-seaside-homes-liguria/",
+    "/tessuti-tende-portofino-tigullio/": "/en/curtains-fabrics-portofino/",
+    "/servizi/": "/en/services/",
+    "/servizi/consulenza-arredo-tessile/": "/en/services/interior-fabric-consultancy/",
+    "/marchi/": "/en/brands/",
+    "/marchi/dedar/": "/en/brands/dedar/",
+    "/marchi/rubelli/": "/en/brands/rubelli/",
+    "/marchi/pierre-frey/": "/en/brands/pierre-frey/",
+    "/marchi/elitis/": "/en/brands/elitis/",
+    "/marchi/cole-and-son/": "/en/brands/cole-and-son/",
+    "/marchi/designers-guild/": "/en/brands/designers-guild/",
+    "/marchi/sanderson-morris-co/": "/en/brands/sanderson-morris-co/",
+    "/marchi/zoffany/": "/en/brands/zoffany/",
+    "/marchi/houles/": "/en/brands/houles/",
+    "/marchi/etro-tessuti/": "/en/brands/etro-fabrics/",
+    "/magazine/": "/en/magazine/",
+    "/magazine/quanto-costa-ritappezzare-divano-genova/": "/en/magazine/sofa-reupholstery-cost-genoa/"
+  },
+  "handmade": ["/tessuti-yacht-genova/"],
+  "anchors": {
+    "/tessuti-yacht-genova/": {"tende": "curtains", "imbottiti": "upholstery", "rivestimenti": "wallcoverings", "antincendio": "fire", "esterni": "outdoor", "marchi": "brands", "servizio": "service", "per-chi": "who"}
+  }
+}

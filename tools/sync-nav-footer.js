@@ -22,6 +22,25 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const NAV_TPL_PATH = path.join(ROOT, 'templates/nav.html');
 const FOOTER_TPL_PATH = path.join(ROOT, 'templates/footer.html');
+// Versione inglese (07/12/2026): le pagine sotto /en/ usano templates/en/*.
+const NAV_EN_TPL_PATH = path.join(ROOT, 'templates/en/nav.html');
+const FOOTER_EN_TPL_PATH = path.join(ROOT, 'templates/en/footer.html');
+const I18N_MAP = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/i18n/map.json'), 'utf8')).pages;
+const I18N_BACK = Object.fromEntries(Object.entries(I18N_MAP).map(([it, en]) => [en, it]));
+const NAV_HREFS_EN = [
+  '/en/fabrics-genoa/', '/en/curtains-genoa/', '/en/wallpaper-genoa/', '/en/yacht-fabrics-genoa/',
+  '/en/brands/', '/en/magazine/', '/en/about/', '/en/contact/', '/en/appointment/'
+];
+function pageExists(urlPath) {
+  return fs.existsSync(path.join(ROOT, urlPath, 'index.html'));
+}
+// Indirizzo della stessa pagina nell'altra lingua; se non esiste, la home dell'altra lingua.
+function altHref(urlPath) {
+  const isEn = urlPath.startsWith('/en/');
+  const other = isEn ? I18N_BACK[urlPath] : I18N_MAP[urlPath];
+  if (other && pageExists(other)) return other;
+  return isEn ? '/' : (pageExists('/en/') ? '/en/' : '/');
+}
 
 const EXCLUDE_DIRS = new Set(['node_modules', '.cache', '.git', '_test-pilot', 'admin', 'magazine/content', 'magazine/articles']);
 // Path file → href della voce nav che deve avere aria-current.
@@ -62,7 +81,7 @@ function fileToUrlPath(absPath) {
   return rel;
 }
 
-function pickAriaHref(urlPath) {
+function pickAriaHref(urlPath, NAV_HREFS) {
   // Match esatto: /foo/ === href
   // Match descendant: urlPath inizia con href e href !== '/'
   // Tra più match (es. /marchi/elitis/), prendo il più lungo che combacia.
@@ -104,10 +123,13 @@ function diff(oldStr, newStr, label) {
   return `[${label}] ${lines.length} righe cambiate:\n${lines.slice(0, 40).join('\n')}${lines.length > 40 ? '\n  ... (troncato)' : ''}`;
 }
 
-function syncFile(absPath, navTpl, footerTpl, write) {
+function syncFile(absPath, tpls, write) {
   const original = fs.readFileSync(absPath, 'utf8');
   const urlPath = fileToUrlPath(absPath);
-  const ariaHref = pickAriaHref(urlPath);
+  const isEn = urlPath.startsWith('/en/');
+  const navTpl = (isEn ? tpls.navEn : tpls.nav).replace(/\{\{ALT\}\}/g, altHref(urlPath));
+  const footerTpl = isEn ? tpls.footerEn : tpls.footer;
+  const ariaHref = pickAriaHref(urlPath, isEn ? NAV_HREFS_EN : NAV_HREFS);
   const navWithAria = applyAriaCurrent(navTpl, ariaHref);
 
   const NAV_RE = /<a class="skip-link"[\s\S]*?<\/nav>/;
@@ -154,6 +176,8 @@ function main() {
   const footerTpl = fs.readFileSync(FOOTER_TPL_PATH, 'utf8')
     .replace(/^<!--[\s\S]*?-->\s*/, '');
 
+  const strip = (f) => fs.readFileSync(f, 'utf8').replace(/^<!--[\s\S]*?-->\s*/, '');
+  const tpls = { nav: navTpl, footer: footerTpl, navEn: strip(NAV_EN_TPL_PATH), footerEn: strip(FOOTER_EN_TPL_PATH) };
   const files = walk(ROOT).sort();
   console.log(`[sync-nav-footer] mode = ${write ? 'WRITE' : 'DRY-RUN'}`);
   console.log(`[sync-nav-footer] files candidati: ${files.length}`);
@@ -161,7 +185,7 @@ function main() {
   let changed = 0, unchanged = 0, skipped = 0, errors = 0;
   for (const f of files) {
     const rel = path.relative(ROOT, f);
-    const r = syncFile(f, navTpl, footerTpl, write);
+    const r = syncFile(f, tpls, write);
     if (r.skipped) {
       skipped++;
       console.log(`  · ${rel} (skipped)`);

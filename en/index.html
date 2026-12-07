@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- /favicon -->
+<title>Strada Nuova — Furnishing fabrics and curtains in Genoa</title>
+<meta name="description" content="Showroom for furnishing fabrics, curtains, wallpaper and yacht fabrics at Via Garibaldi 7/a, Palazzo Lomellino, Genoa. Dedar, Pierre Frey, Élitis, Rubelli.">
+<link rel="canonical" href="https://stradanuovagenova.com/en/">
+<link rel="alternate" hreflang="it" href="https://stradanuovagenova.com/">
+<link rel="alternate" hreflang="en" href="https://stradanuovagenova.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://stradanuovagenova.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="google-site-verification" content="scnsJjaFbiL0tt1tOwIuGKWbw4iKpPGD4KwO07uFNFE">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strada Nuova — Furnishing fabrics and curtains in Genoa">
+<meta property="og:description" content="Furnishing fabric showroom in Palazzo Lomellino, Via Garibaldi 7/a, Genoa.">
+<meta property="og:url" content="https://stradanuovagenova.com/en/">
+<meta property="og:image" content="https://stradanuovagenova.com/img/hero.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Strada Nuova Genova">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/img/hero.avif" as="image" type="image/avif" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css?v=20261207">
+
+<style>
+/* ====== HOME page-specific ====== */
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px 40px 40px;
+}
+.hero-title {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+/* INTRO */
+.home-intro {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 100px 40px 40px;
+}
+.home-intro p {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 760px;
+}
+.home-intro p + p {
+  margin-top: 20px;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 680px;
+}
+
+/* MARCHI + NAVALE (ancore home) */
+.home-brands {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+  list-style: none;
+  padding: 0;
+}
+.home-brands a { display: block; background: var(--bg-card); color: var(--text); transition: background 0.2s; }
+.home-brands a:hover { background: #2a2a2a; }
+.home-brands img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-brand-info { padding: 16px 20px 20px; }
+.home-brand-name { font-size: 16px; font-weight: 600; }
+.home-brand-meta { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+.home-more { display: inline-block; margin-top: 28px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+.home-more:hover { color: var(--accent-hover); }
+.home-photo-credit { font-size: 11px; color: var(--text-dim); margin-top: 12px; }
+.home-yacht {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.home-yacht img { display: block; width: 100%; height: auto; }
+.section-title a { color: inherit; transition: color 0.2s; }
+.section-title a:hover { color: var(--accent); }
+.home-yacht-links { list-style: none; padding: 0; margin: 20px 0 0; }
+.home-yacht-links li { border-top: 1px solid var(--border); }
+.home-yacht-links a { display: block; padding: 12px 0; font-size: 15px; color: var(--text); transition: color 0.2s; }
+.home-yacht-links a:hover { color: var(--accent); }
+.home-intro a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* CONTATTI */
+.contatti-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 48px;
+}
+.contatti-block h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.contatti-block p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+.contatti-block a {
+  color: var(--accent);
+  transition: color 0.2s;
+}
+.contatti-block a:hover { color: var(--accent-hover); }
+
+@media (max-width: 768px) {
+  .home-intro { padding: 80px 20px 20px; }
+  .hero-content { padding: 80px 20px 20px; }
+  .contatti-grid { grid-template-columns: 1fr; gap: 40px; }
+  .home-brands { grid-template-columns: repeat(2, 1fr); }
+  .home-yacht { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/en/" class="nav-logo">Strada Nuova</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+    <span class="nav-toggle-icon" aria-hidden="true">&#9776;</span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/en/fabrics-genoa/">Fabrics</a></li>
+    <li><a href="/en/curtains-genoa/">Curtains</a></li>
+    <li><a href="/en/wallpaper-genoa/">Wallpaper</a></li>
+    <li><a href="/en/yacht-fabrics-genoa/">Yachts</a></li>
+    <li><a href="/en/brands/">Brands</a></li>
+    <li><a href="/en/magazine/">Magazine</a></li>
+    <li><a href="/en/about/">About</a></li>
+    <li><a href="/en/contact/">Contact</a></li>
+    <li><a class="nav-cta" href="/en/appointment/">Appointment</a></li>
+    <li><a class="nav-lang" href="/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <picture>
+      <source srcset="/img/hero.avif" type="image/avif">
+      <img class="hero-img"
+           src="/img/hero.webp"
+           width="1920" height="1080"
+           alt="Strada Nuova — fabric showroom in Palazzo Lomellino, Via Garibaldi 7/a, Genoa"
+           fetchpriority="high"
+           decoding="async">
+    </picture>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Strada<br><span>Nuova</span></h1>
+      <p class="hero-sub">Via Garibaldi 7/a &mdash; Genoa</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="home-intro" aria-label="Introduction">
+    <p><a href="/tessuti-genova/">Furnishing fabrics</a>, <a href="/tendaggi-genova/">curtains</a>, <a href="/carta-da-parati-genova/">wallpaper</a> and <a href="/rivestimenti-murali-genova/">wallcoverings</a> in Genoa. Our showroom is in Palazzo Lomellino, Via Garibaldi 7/a — one of the Rolli palaces, a UNESCO World Heritage site.</p>
+    <p>We work with Dedar, Pierre Frey, Élitis, Cole &amp; Son, Designers Guild, Rubelli, Sanderson, Morris &amp; Co, Zoffany, Houlès and Etro. We sell to private clients and to designers, by appointment. We also work on yachts: <a href="/en/yacht-fabrics-genoa/">yacht fabrics</a>, from supply only to a full on-board project.</p>
+  </section>
+
+  <!-- MARCHI -->
+  <section class="section" id="marchi" aria-labelledby="marchi-title">
+    <span class="section-label">Brands</span>
+    <h2 class="section-title" id="marchi-title"><a href="/marchi/">Furnishing fabric brands in Genoa</a></h2>
+    <p class="section-text">Dedar, Rubelli, Pierre Frey, Élitis, Cole &amp; Son and the other houses: the showroom holds the physical sample books of each. Pick a brand to see what it does and when it works.</p>
+    <ul class="home-brands">
+      <li><a href="/marchi/dedar/">
+        <picture>
+          <source srcset="/img/marchi/dedar-t.avif" type="image/avif">
+          <img src="/img/marchi/dedar-t.webp" width="800" height="600" alt="Dedar in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Dedar</h3>
+          <p class="home-brand-meta">IT · Como</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/rubelli/">
+        <picture>
+          <source srcset="/img/marchi/rubelli-t.avif" type="image/avif">
+          <img src="/img/marchi/rubelli-t.webp" width="800" height="600" alt="Rubelli in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Rubelli</h3>
+          <p class="home-brand-meta">IT · Venice</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/pierre-frey/">
+        <picture>
+          <source srcset="/img/marchi/pierre-frey-t.avif" type="image/avif">
+          <img src="/img/marchi/pierre-frey-t.webp" width="800" height="600" alt="Pierre Frey in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Pierre Frey</h3>
+          <p class="home-brand-meta">FR · Paris</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/elitis/">
+        <picture>
+          <source srcset="/img/marchi/elitis-t.avif" type="image/avif">
+          <img src="/img/marchi/elitis-t.webp" width="800" height="600" alt="Élitis in Genoa, wallcoverings in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Élitis</h3>
+          <p class="home-brand-meta">FR · Toulouse</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/cole-and-son/">
+        <picture>
+          <source srcset="/img/marchi/cole-and-son-t.avif" type="image/avif">
+          <img src="/img/marchi/cole-and-son-t.webp" width="800" height="600" alt="Cole &amp; Son in Genoa, wallpapers in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Cole &amp; Son</h3>
+          <p class="home-brand-meta">UK · London</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/designers-guild/">
+        <picture>
+          <source srcset="/img/marchi/designers-guild-t.avif" type="image/avif">
+          <img src="/img/marchi/designers-guild-t.webp" width="800" height="600" alt="Designers Guild in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Designers Guild</h3>
+          <p class="home-brand-meta">UK · London</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/sanderson-morris-co/">
+        <picture>
+          <source srcset="/img/marchi/sanderson-morris-co-t.avif" type="image/avif">
+          <img src="/img/marchi/sanderson-morris-co-t.webp" width="800" height="600" alt="Sanderson and Morris &amp; Co in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Sanderson / Morris &amp; Co</h3>
+          <p class="home-brand-meta">UK</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/zoffany/">
+        <picture>
+          <source srcset="/img/marchi/zoffany-t.avif" type="image/avif">
+          <img src="/img/marchi/zoffany-t.webp" width="800" height="600" alt="Zoffany in Genoa, fabrics in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Zoffany</h3>
+          <p class="home-brand-meta">UK</p>
+        </div>
+      </a></li>
+      <li><a href="/marchi/houles/">
+        <picture>
+          <source srcset="/img/marchi/houles-t.avif" type="image/avif">
+          <img src="/img/marchi/houles-t.webp" width="800" height="600" alt="Houlès in Genoa, trimmings in the Strada Nuova showroom" loading="lazy" decoding="async">
+        </picture>
+        <div class="home-brand-info">
+          <h3 class="home-brand-name">Houlès</h3>
+          <p class="home-brand-meta">FR · trimmings</p>
+        </div>
+      </a></li>
+    </ul>
+    <a class="home-more" href="/marchi/">All brands, including Etro &rarr;</a>
+    <p class="home-photo-credit">Photos courtesy of the respective manufacturers.</p>
+  </section>
+
+  <!-- NAVALE -->
+  <section class="section" id="navale" aria-labelledby="navale-title">
+    <div class="home-yacht">
+      <a href="/en/yacht-fabrics-genoa/">
+        <picture>
+          <source srcset="/img/navale/navale-1.avif" type="image/avif">
+          <img src="/img/navale/navale-1.webp" width="1600" height="900" alt="Yacht fabrics: on-board lounge with a velvet sofa and wood panelling, a project using Pierre Frey fabrics" loading="lazy" decoding="async">
+        </picture>
+      </a>
+      <div>
+        <span class="section-label">Yachts</span>
+        <h2 class="section-title" id="navale-title"><a href="/en/yacht-fabrics-genoa/">Yacht fabrics in Genoa</a></h2>
+        <p class="section-text">We work on board too, in Genoa and along the Ligurian coast. Fabric supply only, or a survey with our architects and a plan agreed with you.</p>
+        <ul class="home-yacht-links">
+          <li><a href="/en/yacht-fabrics-genoa/#curtains">Yacht curtains</a></li>
+          <li><a href="/en/yacht-fabrics-genoa/#upholstery">Upholstery and cushion fabrics for yachts</a></li>
+          <li><a href="/en/yacht-fabrics-genoa/#fire">IMO fire-retardant fabrics</a></li>
+          <li><a href="/en/yacht-fabrics-genoa/#refit">Interior refit</a></li>
+        </ul>
+        <a class="home-more" href="/en/yacht-fabrics-genoa/">Go to the yacht page &rarr;</a>
+        <p class="home-photo-credit">Photo: Pierre Frey.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD:REVIEWS:START -->
+  <!-- BUILD:REVIEWS:END -->
+
+  <!-- CONTATTI -->
+  <section class="section" id="contatti" aria-labelledby="contatti-title">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title" id="contatti-title">Come and see us</h2>
+
+    <div class="contatti-grid">
+      <div class="contatti-block">
+        <h3>Where</h3>
+        <p>
+          Via Garibaldi 7/a<br>
+          Palazzo Lomellino<br>
+          16124 Genoa, Italy
+        </p>
+      </div>
+      <div class="contatti-block">
+        <h3>When</h3>
+        <p>
+          Tue&ndash;Sat 10:00&ndash;12:30 / 16:00&ndash;19:30<br>
+          Closed Sunday and Monday
+        </p>
+      </div>
+      <div class="contatti-block">
+        <h3>Phone and email</h3>
+        <p>
+          <a href="tel:+390108956256">+39 010 895 6256</a><br>
+          <a href="mailto:stradanuova.7@gmail.com">stradanuova.7@gmail.com</a>
+        </p>
+      </div>
+      <div class="contatti-block">
+        <h3>Social</h3>
+        <p>
+          <a href="https://www.instagram.com/stradanuova/" target="_blank" rel="noopener">Instagram @stradanuova</a><br>
+          <a href="https://www.facebook.com/stradanuova.7/" target="_blank" rel="noopener">Facebook</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====== FOOTER ====== -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 class="footer-col-title">Catalogue</h3>
+      <ul>
+        <li><a href="/en/fabrics-genoa/">Fabrics</a></li>
+        <li><a href="/en/curtains-genoa/">Curtains</a></li>
+        <li><a href="/en/wallpaper-genoa/">Wallpaper</a></li>
+        <li><a href="/en/wallcoverings-genoa/">Wallcoverings</a></li>
+        <li><a href="/en/yacht-fabrics-genoa/">Yacht fabrics</a></li>
+        <li><a href="/en/brands/">Brands</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-col-title">Specialisms</h3>
+      <ul>
+        <li><a href="/en/fabrics-historic-palazzi-genoa/">Historic palazzi</a></li>
+        <li><a href="/en/fabrics-seaside-homes-liguria/">Seaside homes in Liguria</a></li>
+        <li><a href="/en/curtains-fabrics-portofino/">Portofino and Tigullio</a></li>
+        <li><a href="/en/services/interior-fabric-consultancy/">Fabric consultancy</a></li>
+        <li><a href="/en/palazzo-lomellino/">Palazzo Lomellino</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-col-title">Showroom</h3>
+      <ul>
+        <li><a href="/en/about/">About us</a></li>
+        <li><a href="/en/magazine/">Magazine</a></li>
+        <li><a href="/en/appointment/">Appointment</a></li>
+        <li><a href="/en/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-nap">
+      <h3 class="footer-col-title">Strada Nuova</h3>
+      <address>
+        Via Garibaldi 7/a<br>
+        Palazzo Lomellino, 16124 Genoa, Italy<br>
+        <a href="tel:+390108956256">+39 010 895 6256</a><br>
+        <a href="mailto:stradanuova.7@gmail.com">stradanuova.7@gmail.com</a>
+      </address>
+      <p class="footer-hours">Tue&ndash;Sat 10:00&ndash;12:30 / 16:00&ndash;19:30</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/stradanuova/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/stradanuova.7/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Strada Nuova &mdash; Fabrics, curtains and wallpaper in Genoa</span>
+  </div>
+</footer>
+
+<!-- ====== JSON-LD ====== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stradanuovagenova.com/#org",
+      "name": "Strada Nuova",
+      "alternateName": [
+        "Strada Nuova Genova",
+        "Strada Nuova Tessuti",
+        "Strada Nuova in Palazzo Lomellino"
+      ],
+      "legalName": "Strada Nuova — Tessuti, tendaggi, interior design",
+      "url": "https://stradanuovagenova.com/",
+      "logo": "https://stradanuovagenova.com/img/hero.webp",
+      "email": "stradanuova.7@gmail.com",
+      "telephone": "+390108956256",
+      "sameAs": [
+        "https://www.instagram.com/stradanuova/",
+        "https://www.facebook.com/stradanuova.7/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stradanuovagenova.com/#website",
+      "url": "https://stradanuovagenova.com/",
+      "name": "Strada Nuova — Tessuti, tendaggi, interior design",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://stradanuovagenova.com/#org"
+      }
+    },
+    {
+      "@type": [
+        "Store",
+        "LocalBusiness"
+      ],
+      "@id": "https://stradanuovagenova.com/#store",
+      "name": "Strada Nuova — Tessuti, tendaggi, interior design",
+      "url": "https://stradanuovagenova.com/",
+      "image": "https://stradanuovagenova.com/img/hero.webp",
+      "email": "stradanuova.7@gmail.com",
+      "telephone": "+390108956256",
+      "priceRange": "€€€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Garibaldi 7/a",
+        "postalCode": "16124",
+        "addressLocality": "Genova",
+        "addressRegion": "GE",
+        "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 44.41133147877727,
+        "longitude": 8.933433457224718
+      },
+      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJR-TtRF1D0xIReS_hRVSpVhI",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "10:00",
+          "closes": "12:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "16:00",
+          "closes": "19:30"
+        }
+      ],
+      "knowsAbout": [
+        "Tessuti d'arredamento",
+        "Tendaggi",
+        "Carta da parati",
+        "Rivestimenti murali",
+        "Tessuti per yacht"
+      ],
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "Dedar"
+        },
+        {
+          "@type": "Brand",
+          "name": "Pierre Frey"
+        },
+        {
+          "@type": "Brand",
+          "name": "Élitis"
+        },
+        {
+          "@type": "Brand",
+          "name": "Cole & Son"
+        },
+        {
+          "@type": "Brand",
+          "name": "Designers Guild"
+        },
+        {
+          "@type": "Brand",
+          "name": "Rubelli"
+        },
+        {
+          "@type": "Brand",
+          "name": "Sanderson"
+        },
+        {
+          "@type": "Brand",
+          "name": "Morris & Co"
+        },
+        {
+          "@type": "Brand",
+          "name": "Zoffany"
+        },
+        {
+          "@type": "Brand",
+          "name": "Houlès"
+        },
+        {
+          "@type": "Brand",
+          "name": "Etro Tessuti"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/stradanuova/",
+        "https://www.facebook.com/stradanuova.7/",
+        "https://www.google.com/maps/place/?q=place_id:ChIJR-TtRF1D0xIReS_hRVSpVhI"
+      ],
+      "parentOrganization": {
+        "@id": "https://stradanuovagenova.com/#org"
+      }
+    }
+  ]
+}
+</script>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
+<script defer src="/assets/js/nav-toggle.js?v=20260512"></script>
+<script>
+  // Redirect a /admin/ dopo che un editor invitato setta la password via link Identity
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on('init', function (user) {
+      if (!user) {
+        window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+      }
+    });
+  }
+</script>
+</body>
+</html>

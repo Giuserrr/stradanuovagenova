@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- favicon -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- /favicon -->
+<title>Book an appointment — Strada Nuova Genoa</title>
+<meta name="description" content="Book a visit to the Strada Nuova showroom at Via Garibaldi 7/a, Palazzo Lomellino. Furnishing fabrics, curtains and wallpaper in Genoa, by appointment.">
+<link rel="canonical" href="https://stradanuovagenova.com/en/appointment/">
+<link rel="alternate" hreflang="it" href="https://stradanuovagenova.com/appuntamento/">
+<link rel="alternate" hreflang="en" href="https://stradanuovagenova.com/en/appointment/">
+<link rel="alternate" hreflang="x-default" href="https://stradanuovagenova.com/appuntamento/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1a1a1a">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book an appointment — Strada Nuova Genoa">
+<meta property="og:description" content="Visit the Strada Nuova showroom in Palazzo Lomellino, Via Garibaldi 7/a. Fabrics and curtains in Genoa, by appointment.">
+<meta property="og:url" content="https://stradanuovagenova.com/en/appointment/">
+<meta property="og:image" content="https://stradanuovagenova.com/img/hero.webp">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Strada Nuova Genova">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/base.css?v=20261207">
+
+<style>
+/* ====== APPUNTAMENTO page-specific ====== */
+
+.appt-page {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+.appt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 48px;
+  align-items: start;
+}
+
+.appt-form label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  margin-top: 20px;
+}
+.appt-form label:first-child { margin-top: 0; }
+
+.appt-form input,
+.appt-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.appt-form input:focus,
+.appt-form textarea:focus { border-color: var(--accent); }
+.appt-form textarea { resize: vertical; min-height: 100px; }
+.appt-form input::placeholder,
+.appt-form textarea::placeholder { color: #555; }
+
+/* CAL */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cal-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.cal-header button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+.cal-header button:hover { border-color: var(--accent); }
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 2px;
+}
+.cal-weekdays span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 8px 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: var(--bg-card);
+  cursor: default;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+.cal-day.empty { background: transparent; }
+.cal-day.disabled { color: #444; }
+.cal-day.available { cursor: pointer; color: var(--text); }
+.cal-day.available:hover { border-color: var(--accent); }
+.cal-day.selected { background: var(--accent); color: #fff; }
+
+.time-slots {
+  margin-top: 16px;
+  display: none;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.time-slots.visible { display: flex; }
+
+.time-slot {
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.time-slot:hover { border-color: var(--accent); }
+.time-slot.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.appt-selected {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--accent);
+  min-height: 20px;
+}
+
+.appt-submit {
+  margin-top: 32px;
+  padding: 14px 0;
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.appt-submit:hover { background: var(--accent-hover); }
+.appt-submit:disabled { background: #444; cursor: default; }
+
+.appt-msg {
+  margin-top: 16px;
+  font-size: 14px;
+  min-height: 20px;
+}
+.appt-msg.success { color: #4caf50; }
+.appt-msg.error { color: var(--accent); }
+
+.appt-orari {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.appt-orari strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .appt-page { padding: 30px 20px 60px; }
+  .appt-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/en/" class="nav-logo">Strada Nuova</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+    <span class="nav-toggle-icon" aria-hidden="true">&#9776;</span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/en/fabrics-genoa/">Fabrics</a></li>
+    <li><a href="/en/curtains-genoa/">Curtains</a></li>
+    <li><a href="/en/wallpaper-genoa/">Wallpaper</a></li>
+    <li><a href="/en/yacht-fabrics-genoa/">Yachts</a></li>
+    <li><a href="/en/brands/">Brands</a></li>
+    <li><a href="/en/magazine/">Magazine</a></li>
+    <li><a href="/en/about/">About</a></li>
+    <li><a href="/en/contact/">Contact</a></li>
+    <li><a class="nav-cta" href="/en/appointment/" aria-current="page">Appointment</a></li>
+    <li><a class="nav-lang" href="/appuntamento/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a></li>
+  </ul>
+</nav>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/en/">Home</a></li>
+    <li><span aria-current="page">Appointment</span></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+  <section class="appt-page">
+    <span class="section-label">Appointment</span>
+    <h1 class="section-title">Book a visit</h1>
+    <p class="section-text">Choose a date and time. We will confirm by email within 24 hours.</p>
+
+    <div class="appt-grid">
+
+      <form class="appt-form" id="apptForm" novalidate>
+        <label for="apptName">Full name</label>
+        <input type="text" id="apptName" name="name" autocomplete="name" placeholder="Jane Smith" required>
+
+        <label for="apptEmail">Email</label>
+        <input type="email" id="apptEmail" name="email" autocomplete="email" placeholder="jane@example.com" required>
+
+        <label for="apptPhone">Phone</label>
+        <input type="tel" id="apptPhone" name="phone" autocomplete="tel" placeholder="+44 7700 900123" required>
+
+        <label for="apptMsg">Message (optional)</label>
+        <textarea id="apptMsg" name="message" placeholder="What do you need?"></textarea>
+
+        <button type="submit" class="appt-submit" id="apptSubmit" disabled>Choose a date and time</button>
+        <div class="appt-msg" id="apptFeedback" role="status" aria-live="polite"></div>
+
+        <div class="appt-orari">
+          <p><strong>Showroom hours</strong></p>
+          <p>Tuesday – Saturday<br>10:00–12:30 / 16:00–19:30<br>Closed Sunday and Monday</p>
+          <p>Via Garibaldi 7/a, Palazzo Lomellino, Genoa<br><a href="tel:+390108956256" style="color:var(--accent)">+39 010 895 6256</a></p>
+        </div>
+      </form>
+
+      <div class="cal-container">
+        <div class="cal-header">
+          <button type="button" id="calPrev" aria-label="Previous month">&larr;</button>
+          <h2 id="calTitle">…</h2>
+          <button type="button" id="calNext" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-days" id="calDays" role="grid" aria-label="Available days"></div>
+        <div class="time-slots" id="timeSlots" role="group" aria-label="Available times"></div>
+        <div class="appt-selected" id="apptSelected" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 class="footer-col-title">Catalogue</h3>
+      <ul>
+        <li><a href="/en/fabrics-genoa/">Fabrics</a></li>
+        <li><a href="/en/curtains-genoa/">Curtains</a></li>
+        <li><a href="/en/wallpaper-genoa/">Wallpaper</a></li>
+        <li><a href="/en/wallcoverings-genoa/">Wallcoverings</a></li>
+        <li><a href="/en/yacht-fabrics-genoa/">Yacht fabrics</a></li>
+        <li><a href="/en/brands/">Brands</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-col-title">Specialisms</h3>
+      <ul>
+        <li><a href="/en/fabrics-historic-palazzi-genoa/">Historic palazzi</a></li>
+        <li><a href="/en/fabrics-seaside-homes-liguria/">Seaside homes in Liguria</a></li>
+        <li><a href="/en/curtains-fabrics-portofino/">Portofino and Tigullio</a></li>
+        <li><a href="/en/services/interior-fabric-consultancy/">Fabric consultancy</a></li>
+        <li><a href="/en/palazzo-lomellino/">Palazzo Lomellino</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3 class="footer-col-title">Showroom</h3>
+      <ul>
+        <li><a href="/en/about/">About us</a></li>
+        <li><a href="/en/magazine/">Magazine</a></li>
+        <li><a href="/en/appointment/">Appointment</a></li>
+        <li><a href="/en/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-nap">
+      <h3 class="footer-col-title">Strada Nuova</h3>
+      <address>
+        Via Garibaldi 7/a<br>
+        Palazzo Lomellino, 16124 Genoa, Italy<br>
+        <a href="tel:+390108956256">+39 010 895 6256</a><br>
+        <a href="mailto:stradanuova.7@gmail.com">stradanuova.7@gmail.com</a>
+      </address>
+      <p class="footer-hours">Tue&ndash;Sat 10:00&ndash;12:30 / 16:00&ndash;19:30</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/stradanuova/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/stradanuova.7/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Strada Nuova &mdash; Fabrics, curtains and wallpaper in Genoa</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://stradanuovagenova.com/en/appointment/#page",
+      "url": "https://stradanuovagenova.com/en/appointment/",
+      "name": "Book an appointment — Strada Nuova Genoa",
+      "description": "Book a visit to the Strada Nuova showroom at Via Garibaldi 7/a, Palazzo Lomellino. Furnishing fabrics, curtains and wallpaper in Genoa, by appointment.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://stradanuovagenova.com/#website",
+        "name": "Strada Nuova — Tessuti, tendaggi, interior design",
+        "url": "https://stradanuovagenova.com/"
+      },
+      "about": {
+        "@id": "https://stradanuovagenova.com/#store",
+        "name": "Strada Nuova — Tessuti, tendaggi, interior design",
+        "url": "https://stradanuovagenova.com/"
+      },
+      "breadcrumb": {
+        "@id": "https://stradanuovagenova.com/en/appointment/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://stradanuovagenova.com/en/appointment/#service",
+      "serviceType": "Interior fabric consultancy by appointment",
+      "name": "Showroom visit by appointment",
+      "description": "A guided look through the sample books of fabrics, curtains and wallpaper in the Strada Nuova showroom, Palazzo Lomellino, Genoa. A selection tailored to private clients and designers.",
+      "provider": {
+        "@id": "https://stradanuovagenova.com/#store",
+        "name": "Strada Nuova — Tessuti, tendaggi, interior design",
+        "url": "https://stradanuovagenova.com/"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Genoa"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Liguria"
+        }
+      ],
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "servicePostalAddress": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Garibaldi 7/a",
+          "postalCode": "16124",
+          "addressLocality": "Genova",
+          "addressRegion": "GE",
+          "addressCountry": "IT"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://stradanuovagenova.com/en/appointment/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stradanuovagenova.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Appointment",
+          "item": "https://stradanuovagenova.com/en/appointment/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script defer src="/assets/js/nav-toggle.js?v=20260512"></script>
+<script>
+// ====== APPOINTMENT BOOKING — page-scoped, no globals ======
+(function () {
+  'use strict';
+
+  // 0=Dom, 1=Lun, ... 6=Sab — null = chiuso
+  const ORARI = {
+    0: null, 1: null,
+    2: [[10, 12.5], [16, 19.5]],
+    3: [[10, 12.5], [16, 19.5]],
+    4: [[10, 12.5], [16, 19.5]],
+    5: [[10, 12.5], [16, 19.5]],
+    6: [[10, 12.5], [16, 19.5]]
+  };
+  const MESI = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const GIORNI = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  const now = new Date();
+  let calYear = now.getFullYear();
+  let calMonth = now.getMonth();
+  let selectedDate = null;
+  let selectedTime = null;
+
+  const $title = document.getElementById('calTitle');
+  const $days = document.getElementById('calDays');
+  const $slots = document.getElementById('timeSlots');
+  const $selected = document.getElementById('apptSelected');
+  const $submit = document.getElementById('apptSubmit');
+  const $form = document.getElementById('apptForm');
+  const $feedback = document.getElementById('apptFeedback');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function generateSlotsForDay(dow) {
+    const ranges = ORARI[dow];
+    if (!ranges) return [];
+    const slots = [];
+    ranges.forEach(([start, end]) => {
+      let h = start;
+      while (h < end) {
+        const hh = Math.floor(h);
+        const mm = (h - hh) === 0.5 ? 30 : 0;
+        slots.push(`${pad(hh)}:${pad(mm)}`);
+        h += 0.5;
+      }
+    });
+    return slots;
+  }
+
+  function renderCalendar() {
+    $title.textContent = `${MESI[calMonth]} ${calYear}`;
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const firstDay = new Date(calYear, calMonth, 1);
+    let startDay = firstDay.getDay();
+    startDay = startDay === 0 ? 6 : startDay - 1;
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    let html = '';
+    for (let i = 0; i < startDay; i++) html += '<div class="cal-day empty"></div>';
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(calYear, calMonth, d);
+      date.setHours(0, 0, 0, 0);
+      const dow = date.getDay();
+      const hasSlots = ORARI[dow] !== null;
+      const isPast = date < today;
+      const isSel = selectedDate && date.getTime() === selectedDate.getTime();
+      if (!hasSlots || isPast) {
+        html += `<div class="cal-day disabled" aria-disabled="true">${d}</div>`;
+      } else {
+        html += `<button type="button" class="cal-day available${isSel ? ' selected' : ''}" data-day="${d}" aria-label="${d} ${MESI[calMonth]}">${d}</button>`;
+      }
+    }
+    $days.innerHTML = html;
+
+    if (selectedDate) {
+      const dow = selectedDate.getDay();
+      const slots = generateSlotsForDay(dow);
+      $slots.innerHTML = slots.map(t => {
+        const sel = selectedTime === t ? ' selected' : '';
+        return `<button type="button" class="time-slot${sel}" data-time="${t}">${t}</button>`;
+      }).join('');
+      $slots.classList.add('visible');
+    } else {
+      $slots.innerHTML = '';
+      $slots.classList.remove('visible');
+    }
+
+    updateSelected();
+  }
+
+  function updateSelected() {
+    if (selectedDate && selectedTime) {
+      const g = GIORNI[selectedDate.getDay()];
+      $selected.textContent = `${g} ${selectedDate.getDate()} ${MESI[selectedDate.getMonth()]} ${selectedDate.getFullYear()} at ${selectedTime}`;
+      $submit.disabled = false;
+      $submit.textContent = 'Request appointment';
+    } else if (selectedDate) {
+      $selected.textContent = 'Choose a time';
+      $submit.disabled = true;
+      $submit.textContent = 'Choose a time';
+    } else {
+      $selected.textContent = '';
+      $submit.disabled = true;
+      $submit.textContent = 'Choose a date and time';
+    }
+  }
+
+  document.getElementById('calPrev').addEventListener('click', () => {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    selectedDate = null; selectedTime = null;
+    renderCalendar();
+  });
+  document.getElementById('calNext').addEventListener('click', () => {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    selectedDate = null; selectedTime = null;
+    renderCalendar();
+  });
+
+  $days.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-day]');
+    if (!btn) return;
+    const d = parseInt(btn.getAttribute('data-day'), 10);
+    selectedDate = new Date(calYear, calMonth, d);
+    selectedDate.setHours(0, 0, 0, 0);
+    selectedTime = null;
+    renderCalendar();
+  });
+
+  $slots.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-time]');
+    if (!btn) return;
+    selectedTime = btn.getAttribute('data-time');
+    renderCalendar();
+  });
+
+  $form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('apptName').value.trim();
+    const email = document.getElementById('apptEmail').value.trim();
+    const phone = document.getElementById('apptPhone').value.trim();
+    const message = document.getElementById('apptMsg').value.trim();
+
+    if (!name || !email || !phone) {
+      $feedback.textContent = 'Please fill in name, email and phone.';
+      $feedback.className = 'appt-msg error';
+      return;
+    }
+    if (!selectedDate || !selectedTime) {
+      $feedback.textContent = 'Please choose a date and time.';
+      $feedback.className = 'appt-msg error';
+      return;
+    }
+
+    $submit.disabled = true;
+    $submit.textContent = 'Sending…';
+    $feedback.textContent = '';
+
+    const dateStr = `${GIORNI[selectedDate.getDay()]} ${selectedDate.getDate()} ${MESI[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`;
+
+    try {
+      const res = await fetch('/.netlify/functions/request-appointment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, message, date: dateStr, time: selectedTime })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        $feedback.textContent = 'Request sent. You will receive a confirmation by email (in Italian).';
+        $feedback.className = 'appt-msg success';
+        $submit.textContent = 'Sent';
+        $form.reset();
+        selectedDate = null; selectedTime = null;
+        renderCalendar();
+      } else {
+        $feedback.textContent = (data && data.error) || 'Something went wrong. Please try again.';
+        $feedback.className = 'appt-msg error';
+        $submit.disabled = false;
+        $submit.textContent = 'Request appointment';
+      }
+    } catch (err) {
+      $feedback.textContent = 'Connection error. Please try again.';
+      $feedback.className = 'appt-msg error';
+      $submit.disabled = false;
+      $submit.textContent = 'Request appointment';
+    }
+  });
+
+  renderCalendar();
+})();
+</script>
+
+</body>
+</html>
